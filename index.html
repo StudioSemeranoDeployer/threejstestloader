@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereal Echoes: Digital Gallery</title>
+    <meta name="description" content="An interactive online 3D art gallery showcasing digital and generative art.">
+
+    <!-- Preconnect to CDNs for faster loading -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <link rel="stylesheet" href="style.css">
+    <!-- Icon library for the gear icon (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoIF2s0hjrGYrSsNjpSLgudjH6rw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Three.js and modules from CDNs -->
+    <!-- Using type="module" on main.js will import these correctly without async on the modules themselves -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="app-container" aria-live="polite" aria-atomic="true">
+        <!-- Three.js will render here -->
+        <canvas id="gallery-canvas" role="img" aria-label="3D interactive art gallery"></canvas>
+
+        <section id="ui-overlay" class="fade-in" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+            <h1 id="gallery-title" class="gallery-title">Ethereal Echoes</h1>
+            <p class="tagline">Explore the frontiers of digital art.</p>
+            <div class="controls-hint">
+                <p>Drag to look around, Scroll to zoom.</p>
+            </div>
+            <button id="explore-button" class="action-button" aria-label="Enter the digital art gallery">Enter Gallery</button>
+        </section>
+
+        <aside id="artwork-info" class="hidden" role="region" aria-live="polite" aria-labelledby="artwork-title">
+            <h2 id="artwork-title"></h2>
+            <p id="artwork-description"></p>
+            <button class="close-button" onclick="hideArtworkInfo()" aria-label="Close artwork information">Close</button>
+        </aside>
+
+        <!-- Gear Icon -->
+        <button id="settings-gear" class="icon-button" aria-label="Open settings">
+            <i class="fas fa-cog" aria-hidden="true"></i>
+        </button>
+
+        <!-- Settings Panel -->
+        <section id="settings-panel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
+            <h3 id="settings-heading">Load 3D Model</h3>
+            <input type="text" id="model-url-input" placeholder="Paste .glb/.gltf URL here" aria-label="3D model URL input">
+            <button id="load-model-button" class="action-button small" aria-label="Load model from URL">Load Model</button>
+            <button id="close-settings-button" class="close-button small" aria-label="Close settings panel">Close</button>
+            <div id="loading-indicator" class="hidden" role="status" aria-live="polite">Loading...</div>
+            <div id="error-message" class="hidden error-text" role="alert" aria-live="assertive"></div>
+            <p class="hint-text">
+                Try these examples: <br>
+                <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/RobotExpressive/RobotExpressive.glb" aria-label="Load Robot Expressive example">RobotExpressive</a> |
+                <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/Duck/Duck.gltf" aria-label="Load Duck example">Duck</a> |
+                <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/DamagedHelmet/DamagedHelmet.gltf" aria-label="Load Damaged Helmet example">DamagedHelmet</a>
+            </p>
+        </section>
+
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
