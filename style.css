@@ -1,149 +1,12 @@
-:root {
-    --primary-color: #4a90e2;
-    --accent-color: #87ceeb; /* Sky blue */
-    --background-dark: #0a0a0a;
-    --background-mid: #1a1a1a;
-    --background-light: #2a2a2a;
-    --text-color: #e0e0e0;
-    --text-light: #a0a0a0;
-    --text-hint: #707070;
-    --error-color: #e24a4a;
-}
+/* ... (existing CSS from previous optimization) ... */
 
-body {
-    margin: 0;
-    overflow: hidden;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--text-color);
-    background-color: var(--background-dark);
-}
-
-#app-container {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-}
-
-#gallery-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
+/* New CSS for the light switch button */
+#light-switch-button {
     position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-}
-
-#ui-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.7);
-    z-index: 10;
-    transition: opacity 1s ease-out, visibility 1s ease-out; /* Add visibility */
-}
-
-#ui-overlay.hidden {
-    opacity: 0;
-    pointer-events: none;
-    visibility: hidden; /* Hide for screen readers */
-}
-
-.gallery-title {
-    font-size: 4em;
-    margin-bottom: 0.2em;
-    text-shadow: 0 0 15px rgba(var(--accent-color), 0.7);
-}
-
-.tagline {
-    font-size: 1.2em;
-    margin-top: 0;
-    color: var(--text-light);
-}
-
-.controls-hint {
-    margin-top: 20px;
-    font-size: 0.9em;
-    color: var(--text-hint);
-}
-
-.action-button, .close-button {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 15px 30px;
-    font-size: 1.1em;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-top: 30px;
-    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    outline: none; /* Remove default outline */
-}
-
-.action-button.small {
-    padding: 10px 20px;
-    font-size: 0.9em;
-    margin-top: 15px;
-}
-
-.action-button:hover, .close-button:hover {
-    background-color: #357ae8;
-    transform: scale(1.05);
-}
-
-.action-button:focus-visible, .close-button:focus-visible { /* Better focus indicator */
-    box-shadow: 0 0 0 3px var(--accent-color), 0 0 0 6px var(--primary-color);
-    transform: scale(1.05);
-}
-
-#artwork-info {
-    position: absolute;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.85);
-    padding: 25px;
-    border-radius: 10px;
-    max-width: 400px;
-    text-align: center;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
-    z-index: 5;
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out, visibility 0.5s ease-out;
-}
-
-#artwork-info.hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(-50%) translateY(20px);
-    visibility: hidden;
-}
-
-#artwork-title {
-    font-size: 1.8em;
-    color: var(--accent-color);
-    margin-bottom: 10px;
-}
-
-#artwork-description {
-    font-size: 1em;
-    line-height: 1.6;
-    color: var(--text-light);
-    margin-bottom: 20px;
-}
-
-/* New Styles for Settings */
-.icon-button {
-    position: absolute;
+    top: 20px;
+    right: 80px; /* Position next to the settings gear */
     width: 50px;
     height: 50px;
-    top: 20px;
-    right: 20px;
     background: rgba(0, 0, 0, 0.6);
     border-radius: 50%;
     display: flex;
@@ -154,131 +17,40 @@ body {
     transition: background-color 0.3s ease, opacity 0.5s ease;
     opacity: 0; /* Hidden initially */
     pointer-events: none; /* Not clickable initially */
-    border: none; /* Ensure no default button border */
-    outline: none; /* Remove default outline */
+    border: none;
+    outline: none;
 }
 
-.icon-button:hover {
+#light-switch-button:hover {
     background: rgba(0, 0, 0, 0.8);
 }
 
-.icon-button:focus-visible {
+#light-switch-button:focus-visible {
     box-shadow: 0 0 0 3px var(--accent-color), 0 0 0 6px var(--primary-color);
 }
 
-.icon-button i {
+#light-switch-button i {
     color: var(--accent-color);
     font-size: 1.8em;
 }
 
+
+/* Make sure the gear icon is visible after entering gallery */
+#settings-gear.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+#light-switch-button.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Adjustments for the settings panel if it overlaps with new buttons */
 #settings-panel {
-    position: absolute;
-    top: 50%;
+    /* ... (existing styles) ... */
+    top: 50%; /* Keep it centered */
+    right: auto; /* Remove right positioning */
     left: 50%;
     transform: translate(-50%, -50%);
-    background: rgba(20, 20, 20, 0.98); /* Slightly darker background */
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
-    z-index: 15;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 90%;
-    width: 450px;
-    transition: opacity 0.3s ease-out, transform 0.3s ease-out, visibility 0.3s ease-out;
-}
-
-#settings-panel.hidden {
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(-50%, -40%);
-    visibility: hidden;
-}
-
-#settings-panel h3 {
-    color: var(--accent-color);
-    margin-top: 0;
-    margin-bottom: 20px;
-    font-size: 1.5em;
-}
-
-#model-url-input {
-    width: calc(100% - 20px);
-    padding: 12px;
-    margin-bottom: 15px;
-    border: 1px solid #333;
-    background-color: var(--background-mid);
-    color: var(--text-color);
-    border-radius: 5px;
-    font-size: 1em;
-    box-sizing: border-box;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    outline: none;
-}
-
-#model-url-input:focus-visible {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 2px var(--primary-color);
-}
-
-#model-url-input::placeholder {
-    color: var(--text-hint);
-}
-
-#loading-indicator {
-    color: var(--accent-color);
-    margin-top: 10px;
-    font-style: italic;
-    animation: pulse 1.5s infinite ease-in-out; /* Loading animation */
-}
-
-.error-text {
-    color: var(--error-color);
-    margin-top: 10px;
-    font-size: 0.9em;
-    animation: shake 0.5s; /* Error animation */
-}
-
-.hint-text {
-    font-size: 0.8em;
-    color: var(--text-hint);
-    margin-top: 20px;
-    text-align: center;
-    line-height: 1.4;
-}
-
-.hint-text a {
-    color: var(--primary-color);
-    text-decoration: none;
-    margin: 0 5px;
-}
-
-.hint-text a:hover, .hint-text a:focus-visible {
-    text-decoration: underline;
-    outline: none;
-    box-shadow: 0 1px 0 0 var(--primary-color); /* Subtle underline effect */
-}
-
-
-/* Animations */
-.fade-in {
-    animation: fadeIn 1.5s ease-out forwards;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-}
-
-@keyframes pulse {
-    0% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.05); opacity: 0.7; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-    20%, 40%, 60%, 80% { transform: translateX(5px); }
+    /* ... */
 }

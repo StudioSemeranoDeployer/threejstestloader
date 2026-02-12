@@ -6,16 +6,13 @@
     <title>Ethereal Echoes: Digital Gallery</title>
     <meta name="description" content="An interactive online 3D art gallery showcasing digital and generative art.">
 
-    <!-- Preconnect to CDNs for faster loading -->
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://sketchfab.com"> <!-- Preconnect per Sketchfab se usi molti modelli da lì -->
 
     <link rel="stylesheet" href="style.css">
-    <!-- Icon library for the gear icon (Font Awesome) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0v4LLanw2qksYuRlEzO+tcaEPQogQ0KaoIF2s0hjrGYrSsNjpSLgudjH6rw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <!-- Three.js and modules from CDNs -->
-    <!-- Using type="module" on main.js will import these correctly without async on the modules themselves -->
     <script type="importmap">
         {
             "imports": {
@@ -27,14 +24,13 @@
 </head>
 <body>
     <div id="app-container" aria-live="polite" aria-atomic="true">
-        <!-- Three.js will render here -->
         <canvas id="gallery-canvas" role="img" aria-label="3D interactive art gallery"></canvas>
 
         <section id="ui-overlay" class="fade-in" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
             <h1 id="gallery-title" class="gallery-title">Ethereal Echoes</h1>
             <p class="tagline">Explore the frontiers of digital art.</p>
             <div class="controls-hint">
-                <p>Drag to look around, Scroll to zoom.</p>
+                <p>Use WASD to move, Mouse to look around, Scroll to zoom (when orbiting).</p>
             </div>
             <button id="explore-button" class="action-button" aria-label="Enter the digital art gallery">Enter Gallery</button>
         </section>
@@ -45,12 +41,14 @@
             <button class="close-button" onclick="hideArtworkInfo()" aria-label="Close artwork information">Close</button>
         </aside>
 
-        <!-- Gear Icon -->
         <button id="settings-gear" class="icon-button" aria-label="Open settings">
             <i class="fas fa-cog" aria-hidden="true"></i>
         </button>
 
-        <!-- Settings Panel -->
+        <button id="light-switch-button" class="icon-button" aria-label="Toggle gallery lights">
+            <i class="fas fa-lightbulb-o" aria-hidden="true"></i>
+        </button>
+
         <section id="settings-panel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="settings-heading">
             <h3 id="settings-heading">Load 3D Model</h3>
             <input type="text" id="model-url-input" placeholder="Paste .glb/.gltf URL here" aria-label="3D model URL input">
@@ -62,7 +60,11 @@
                 Try these examples: <br>
                 <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/RobotExpressive/RobotExpressive.glb" aria-label="Load Robot Expressive example">RobotExpressive</a> |
                 <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/Duck/Duck.gltf" aria-label="Load Duck example">Duck</a> |
-                <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/DamagedHelmet/DamagedHelmet.gltf" aria-label="Load Damaged Helmet example">DamagedHelmet</a>
+                <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/DamagedHelmet/DamagedHelmet.gltf" aria-label="Load Damaged Helmet example">DamagedHelmet</a> |
+                <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/Horse.glb" aria-label="Load Horse example">Horse</a> |
+                <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/Flamingo.glb" aria-label="Load Flamingo example">Flamingo</a> |
+                <a href="#" class="example-link" data-url="https://threejs.org/examples/models/gltf/Parrot.glb" aria-label="Load Parrot example">Parrot</a> |
+                <a href="#" class="example-link" data-url="https://vazg.github.io/gltf-test/models/cesium-man/CesiumMan.gltf" aria-label="Load Cesium Man example">CesiumMan</a>
             </p>
         </section>
 
